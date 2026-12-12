@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Svarbus pranešimas 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #123d2c;
+    --dark: #09271d;
+    --red: #b8323c;
+    --cream: #fff8e9;
+    --gold: #e7bd72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #24553d 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #17412f 0%, transparent 40%),
+        var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+/* Snow */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear infinite;
+    opacity: .7;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Main card */
+.container {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    background: var(--cream);
+    color: var(--green);
+    border-radius: 22px;
+    padding: 48px 42px;
+    text-align: center;
+    box-shadow: 0 25px 80px #0006;
+    border: 5px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-label {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.decoration {
+    font-size: 40px;
+    margin: 18px 0;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 55px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #64746a;
+    margin-bottom: 30px;
+}
+
+.divider {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #40594a;
+}
+
+.invitation-box {
+    background: #eaf0e7;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 30px 0;
+    border: 1px dashed #9ab19d;
+}
+
+.invitation-box .emoji {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.invitation-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.details {
+    font-size: 14px;
+    line-height: 2;
+    color: #526657;
+}
+
+.details strong {
+    color: var(--green);
+}
+
+.signature-area {
+    margin-top: 30px;
+}
+
+.signature-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.signature-area p {
+    color: #78877b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #c8d3c7;
+    border-radius: 10px;
+    background: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    text-align: center;
+    color: var(--green);
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--red);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    background: var(--red);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+    font-family: 'DM Sans', sans-serif;
+}
+
+button:hover {
+    background: #922630;
+    transform: translateY(-2px);
+}
+
+#success {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #e5f1e4;
+    border-radius: 12px;
+    color: var(--green);
+    line-height: 1.7;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #89978a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.footnote {
+    margin-top: 12px;
+    color: #a4b1a3;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media(max-width: 500px) {
+    .card {
+        padding: 35px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow-container"></div>
+
+<div class="container">
+<div class="card">
+
+    <div class="top-label">✦ Svarbus pranešimas ✦</div>
+
+    <div class="decoration">🎄</div>
+
+    <h1>Tu oficialiai<br>
+    <span>kviečiama!</span></h1>
+
+    <p class="subtitle">
+        Taip, tu. Šis pranešimą skaitantis labai svarbus žmogutis.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        Mieloji tu,<br><br>
+        Kalėdos jau artėja, orai po biški šąla,
+        ir aš turiu tau labai gerą pasiūlymą.
+        <br><br>
+        Norėčiau tave pakviesti į savo namučius smagiai
+        ir kokybiškai praleisti laiką, gal pastatyti vieną
+        kitą besmegenį, išlakti penkis puodelius kakavos (šį kartą skanios) ar
+	šiaip pasidžiaugti kompanija.
+    </p>
+
+    <div class="invitation-box">
+        <div class="emoji">🏡🎁</div>
+        <h2>Planas</h2>
+
+        <div class="details">
+            <strong>KUR:</strong> Pas mane (kur kitur!)<br>
+            <strong>KADA:</strong> Kad ir rytoj<br>
+            <strong>APRANGOS KODAS:</strong> Šilta ir komfortiška<br>
+            <strong>KĄ VEIKSIM:</strong> Bet ką, ką tik sugalvos mūsų gudrios smegeninės.
+        </div>
+    </div>
+
+    <p class="message">
+        Teliko tik vienas svarbus dalykėlis...
+        Reikia žinoti ar tu sutinki!
+    </p>
+
+    <div class="signature-area">
+        <h3>Pasirašyk čia, kad sutiktum ✍️</h3>
+        <p>Pasirašydama sutinki potencialiai nuostabiai praleisti laiką.</p>
+
+        <input
+            type="text"
+            id="signature"
+            placeholder="Tavo gražusis vardas..."
+            maxlength="35"
+        >
+
+        <button onclick="acceptInvitation()">
+            Priimti kvietimą ❤️
+        </button>
+    </div>
+
+    <div id="success">
+        <div style="font-size:35px;">🎉❤️🎄</div>
+        <h2>OFICIALU!</h2>
+        <p id="signed-message"></p>
+        <p style="margin-top:12px;">
+            Laukiu nesulaukiu! Dabar teliko sutarti keletą smulkmenų! ❤️
+        </p>
+    </div>
+
+    <div class="footer">
+        DARYTA SU MEILE IR KALĖDINE MAGIJA
+    </div>
+
+</div>
+
+<p class="footnote">
+    P.S. Kalėdų senelis neprisidėjo prie šio pakvietimo... 🎅
+</p>
+</div>
+
+<script>
+// Falling snow
+const snowContainer = document.getElementById('snow-container');
+
+for (let i = 0; i < 45; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.innerHTML = '❄';
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 12 + 8) + 'px';
+    snow.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    snow.style.animationDelay = (Math.random() * -15) + 's';
+    snowContainer.appendChild(snow);
+}
+
+// Accept invitation
+function acceptInvitation() {
+    const name = document.getElementById('signature').value.trim();
+
+    if (!name) {
+        alert('EI! Tu pamiršai pasirašyti pakvietimą! 😭');
+        return;
+    }
+
+    document.getElementById('signed-message').innerHTML =
+        `Pasirašyta mergytės vardu <strong>${escapeHTML(name)}</strong>!<br>
+        Pakvietimas dabar oficialiai priimtas.`;
+
+    document.getElementById('success').style.display = 'block';
+
+    document.getElementById('success').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+    document.querySelector('button').innerText = 'Pasirašyta! ❤️';
+    document.querySelector('button').disabled = true;
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+</script>
+
+</body>
+</html>
